@@ -1,4 +1,4 @@
-import { IProduct } from "@/types/types";
+import { IProduct } from "@/types";
 import { ICardProps } from "./types";
 
 const ProductCard: React.FC<ICardProps> = ({name, price,image}) => {
