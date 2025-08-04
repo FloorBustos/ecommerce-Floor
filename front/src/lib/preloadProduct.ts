@@ -1,13 +1,13 @@
-import { IProduct } from "@/types";
+import { IProduct } from "@/types/index";
 
-export const preloadProducts: IProduct [] = 
+export const preloadProducts: IProduct [] =  
 [
   {
     id: 1,
     name: "iPhone 16PRO",
     price: 1500,
     description:
-      "The iPhone 16 Pro features a 6.3-inch LTPO OLED display with a refresh rate of 120Hz and is powered by the Apple A18 Pro processor. It has a storage capacity of up to 1TB and is water and dust resistant with an IP68 rating. Additionally, it showcases improvements in its camera and promises a smoother experience.",
+     " The iPhone 16 Pro features a 6.3-inch LTPO OLED display with a refresh rate of 120Hz and is powered by the Apple A18 Pro processor. It has a storage capacity of up to 1TB and is water and dust resistant with an IP68 rating. Additionally, it showcases improvements in its camera and promises a smoother experience.",
     image:
       "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-16-pro-model-unselect-gallery-1-202409?wid=5120&hei=2880&fmt=webp&qlt=70&.v=aWs5czA5aDFXU0FlMGFGRlpYRXk2UWFRQXQ2R0JQTk5udUZxTkR3ZVlpTEJnOG9obkp6NERCS3lnVm1tcnlVUjBoUVhuTWlrY2hIK090ZGZZbk9HeE1xUVVnSHY5eU9CcGxDMkFhalkvT0NuWUpOMGpEMHVTZEtYYVA3c1B3UzVmbW94YnYxc1YvNXZ4emJGL0IxNFp3&traceId=1",
     categoryId: 1,
@@ -68,4 +68,26 @@ export const preloadProducts: IProduct [] =
     categoryId: 6,
     stock: 10,
   },
+  {
+    id: 7,
+    name: "iMac",
+    price: 1900,
+    description:
+      "The best all-in-one computer in the world was already a colorful spectacle on the outside. And now, with the M3 chip, it has more brainpower than ever on the inside. The stunning 24-inch display gives you all the space you need, and its unmistakable design is a delight to the eyes no matter where you place it.",
+    image:
+      "https://www.backmarket.es/cdn-cgi/image/format%3Dauto%2Cquality%3D75%2Cwidth%3D640/https://d2e6ccujb3mkqf.cloudfront.net/6d761b5d-78b6-49df-8171-7a730e3bd109-1_3dc0af3a-f30e-4e36-997f-ae9e0f3605a9.jpg",
+    categoryId: 7,
+    stock: 10,
+  },
+   {
+    id: 8,
+    name: "AirPods Max",
+    price: 497,
+    description:
+      "Experience immersive sound with the AirPods Max. These over-ear headphones offer active noise cancellation, transparency mode, and personalized spatial audio, all in a sleek midnight color.",
+    image:
+      "https://www.comparor.com/img/313/ab588fdffc9870cc571972313.jpg",
+    categoryId: 7,
+    stock: 10,
+  }
 ];
