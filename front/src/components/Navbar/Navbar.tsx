@@ -1,6 +1,16 @@
+'use client';
+
 import React from 'react';
+import { useAuth } from '@/context/AuthContext';
+import { useRouter } from 'next/navigation';
 
 const Navbar = () => {
+  const { userData } = useAuth();
+  const router = useRouter();
+
+  const handleLogin = () => router.push('/login');
+  const handleAccount = () => router.push('/dashboard');
+
   return (
     <div>
       {/* Navbar superior */}
@@ -16,19 +26,32 @@ const Navbar = () => {
               FlorTech
             </span>
           </a>
+
           <div className="flex items-center space-x-6 rtl:space-x-reverse">
-            <a
-              href="tel:5541251234"
-              className="text-sm text-pink-500 hover:underline"
-            >
-              (555) 412-1234
+            <a href="/register" className="text-sm text-pink-500 hover:underline">
+              Sign Up
             </a>
-            <a
-              href="#"
-              className="text-sm border border-pink-400 text-pink-600 px-4 py-1 rounded-full hover:bg-pink-100 transition"
-            >
-              Login
-            </a>
+
+            {userData ? (
+              <button
+                onClick={handleAccount}
+                className="flex items-center space-x-2 border border-pink-400 text-pink-600 px-4 py-1 rounded-full hover:bg-pink-100 transition"
+              >
+                <span className="font-medium">Mi cuenta</span>
+                <div className="w-8 h-8 rounded-full bg-pink-300 text-white flex items-center justify-center shadow">
+                  {typeof userData.user?.name === 'string' && userData.user.name.length > 0
+                    ? userData.user.name.charAt(0).toUpperCase()
+                    : 'U'}
+                </div>
+              </button>
+            ) : (
+              <button
+                onClick={handleLogin}
+                className="text-sm border border-pink-400 text-pink-600 px-4 py-1 rounded-full hover:bg-pink-100 transition"
+              >
+                Login
+              </button>
+            )}
           </div>
         </div>
       </nav>
@@ -39,35 +62,22 @@ const Navbar = () => {
           <div className="flex items-center">
             <ul className="flex flex-row font-medium mt-0 space-x-8 rtl:space-x-reverse text-sm">
               <li>
-                <a
-                  href="#"
-                  className="text-pink-600 hover:underline hover:text-pink-400"
-                  aria-current="page"
-                >
+                <a href="/" className="text-pink-600 hover:underline hover:text-pink-400">
                   Home
                 </a>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-pink-600 hover:underline hover:text-pink-400"
-                >
+                <a href="#" className="text-pink-600 hover:underline hover:text-pink-400">
                   Company
                 </a>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-pink-600 hover:underline hover:text-pink-400"
-                >
+                <a href="#" className="text-pink-600 hover:underline hover:text-pink-400">
                   Team
                 </a>
               </li>
               <li>
-                <a
-                  href="#"
-                  className="text-pink-600 hover:underline hover:text-pink-400"
-                >
+                <a href="#" className="text-pink-600 hover:underline hover:text-pink-400">
                   Features
                 </a>
               </li>

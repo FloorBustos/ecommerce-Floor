@@ -2,6 +2,8 @@
 
 import { Field, Formik, ErrorMessage } from "formik";
 import { validationSchema } from "@/lib/validate";
+import { register } from "@/services/authService";
+
 
 const RegisterViews = () => {
   return (
@@ -14,8 +16,8 @@ const RegisterViews = () => {
         <Formik
           initialValues={{ email: '', password: '', name: '', address: '', phone: '' }}
           validationSchema={validationSchema}
-          onSubmit={(values) => {
-            console.log("Submit exitoso", values);
+          onSubmit={async (values) => {
+            await register(values)
           }}
         >
           {({ handleSubmit }) => (
@@ -91,4 +93,4 @@ const RegisterViews = () => {
   );
 };
 
-export default RegisterViews;
+export default RegisterViews; 

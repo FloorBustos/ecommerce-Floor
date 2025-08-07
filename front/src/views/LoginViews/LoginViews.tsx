@@ -2,8 +2,13 @@
 
 import { Field, Formik, ErrorMessage } from "formik";
 import { validateFormLogin } from "@/lib/validate";
+import { login } from "@/services/authService";
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const LoginViews = () => {
+  const { setUserData} = useAuth();
+  const router = useRouter();
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-pink-50 to-white px-4 pt-[80px]">
       <div
@@ -15,49 +20,51 @@ const LoginViews = () => {
         </div>
 
         <Formik
-          initialValues={{ email: '', password: '' }}
-          validate={validateFormLogin}
-          onSubmit={(values) => {
-            console.log("Submit exitoso", values);
-          }}
-        >
-          {({ handleSubmit, errors }) => (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6 mt-6">
-              {/* Email */}
-              <div className="flex flex-col">
-                <label className="text-sm text-pink-600 font-medium mb-1">Email</label>
-                <Field
-                  type="email"
-                  name="email"
-                  placeholder="example@email.com"
-                  className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all"
-                />
-                <ErrorMessage name="email" component="div" className="text-red-500 text-sm mt-1" />
-              </div>
+  initialValues={{ email: '', password: '' }}
+  validate={validateFormLogin}
+  onSubmit={async (values) => {
+    const response = await login(values);
+    const { token, user } = response;
+    setUserData({ token, user });
+    router.push("/");
+  }}
+>
+  {({ errors, isValid, dirty, handleSubmit }) => (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="flex flex-col">
+        <label className="text-sm text-pink-600 font-medium mb-1">Email</label>
+        <Field
+          type="email"
+          name="email"
+          placeholder="example@email.com"
+          className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all"
+        />
+        <ErrorMessage name="email" component="div" className="text-red-500 text-sm mt-1" />
+      </div>
 
-              {/* Password */}
-              <div className="flex flex-col">
-                <label className="text-sm text-pink-600 font-medium mb-1">Password</label>
-                <Field
-                  type="password"
-                  name="password"
-                  placeholder="********"
-                  className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all"
-                />
-                <ErrorMessage name="password" component="div" className="text-red-500 text-sm mt-1" />
-              </div>
+      <div className="flex flex-col">
+        <label className="text-sm text-pink-600 font-medium mb-1">Password</label>
+        <Field
+          type="password"
+          name="password"
+          placeholder="********"
+          className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all"
+        />
+        <ErrorMessage name="password" component="div" className="text-red-500 text-sm mt-1" />
+      </div>
 
-              <button
-                type="submit"
-                disabled={errors.password || errors.email ? true : false}
-                className="bg-gradient-to-r from-pink-500 via-pink-400 to-pink-600 hover:from-pink-600 hover:to-pink-500 transition-all text-white font-semibold py-2 px-4 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
-              >
-                <span className="relative z-10">Iniciar sesión</span>
-                <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-xl blur-sm" />
-              </button>
-            </form>
-          )}
-        </Formik>
+      <button
+        type="submit"
+        disabled={!(isValid && dirty)}
+        className="w-full bg-gradient-to-r from-pink-500 via-pink-400 to-pink-600 hover:from-pink-600 hover:to-pink-500 transition-all text-white font-semibold py-2 px-4 rounded-xl shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden"
+      >
+        <span className="relative z-10">Iniciar sesión</span>
+        <div className="absolute inset-0 bg-white/10 opacity-0 hover:opacity-100 transition-opacity duration-300 rounded-xl blur-sm" />
+      </button>
+    </form>
+  )}
+</Formik>
+
       </div>
     </div>
   );
