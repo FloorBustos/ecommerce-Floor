@@ -3,8 +3,10 @@ import { useAuth } from '@/context/AuthContext'
 import { IProduct } from '@/types'
 import React from 'react'
 import Swal from 'sweetalert2'
+import { useRouter } from 'next/navigation'
 
-const ProductDetailViews: React.FC<IProduct> = ({ name, image, description, stock, price }) => {
+const ProductDetailViews: React.FC<IProduct> = ({ id, name, image, description, stock, price, categoryId}) => {
+  const router = useRouter()
   const { userData } = useAuth();
 
   const handleAddToCart = () => {
@@ -16,11 +18,21 @@ const ProductDetailViews: React.FC<IProduct> = ({ name, image, description, stoc
         confirmButtonColor: '#ec4899',
       });
     } else {
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.push({
+        id,
+        name,
+        image,
+        description,
+        stock,
+        price,
+        categoryId,
+      })
+      localStorage.setItem('cart', JSON.stringify(cart));
+      router.push('/');
       Swal.fire({
         icon: 'success',
-        title: 'Added to cart',
-        text: `Product "${name}" has been added to your cart.`,
-        confirmButtonColor: '#ec4899',
+        title: 'Product added to cart',
       });
     }
   }

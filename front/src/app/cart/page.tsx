@@ -1,8 +1,9 @@
+import CartViews from '@/views/CartViews/CartViews';
 import React from 'react'
 
  const CartPage = () => {
   return (
-    <div>CartPage</div>
+    <CartViews/>
   )
 }
 export default CartPage;
