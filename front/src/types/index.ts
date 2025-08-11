@@ -41,3 +41,10 @@ export interface IUserSession {
         phone: string
     };
 }
+
+export interface IOrder {
+    date: Date;
+    id: number;
+    products: IProduct[];
+    status: string
+}
