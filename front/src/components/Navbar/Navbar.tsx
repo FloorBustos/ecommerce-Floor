@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Swal from 'sweetalert2';
+import Cookies from 'js-cookie';
 
 const Navbar = () => {
   const { userData, setUserData } = useAuth();
@@ -28,8 +29,11 @@ const Navbar = () => {
     });
 
     if (result.isConfirmed) {
+      Cookies.remove("userSession", { path: "/" });
+      localStorage.removeItem("userSession");
       setUserData(null);
       router.push('/login');
+
       Swal.fire({
         title: 'Logged out!',
         icon: 'success',
@@ -109,6 +113,7 @@ const Navbar = () => {
               </li>
               {userData && (
                 <>
+                  {/* Links para usuarios logueados si querés */}
                 </>
               )}
             </ul>

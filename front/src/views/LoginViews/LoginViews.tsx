@@ -6,10 +6,18 @@ import { login } from "@/services/authService";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
+import { useEffect } from "react";
 
 const LoginViews = () => {
-  const { setUserData } = useAuth();
+  const { userData, setUserData } = useAuth();
   const router = useRouter();
+
+  // Si ya está logueado, redirigir al home automáticamente
+  useEffect(() => {
+    if (userData) {
+      router.push("/");
+    }
+  }, [userData, router]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-white via-pink-50 to-white px-4 pt-[80px]">
@@ -73,7 +81,7 @@ const LoginViews = () => {
                 <Field
                   type="password"
                   name="password"
-                  placeholder="********"
+                  placeholder=""
                   className="px-4 py-2 rounded-xl bg-white border border-gray-200 shadow-inner focus:outline-none focus:ring-2 focus:ring-pink-400 transition-all"
                 />
                 <ErrorMessage name="password" component="div" className="text-red-500 text-sm mt-1" />

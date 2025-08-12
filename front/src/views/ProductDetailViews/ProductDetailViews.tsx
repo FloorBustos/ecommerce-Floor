@@ -19,21 +19,34 @@ const ProductDetailViews: React.FC<IProduct> = ({ id, name, image, description, 
       });
     } else {
       const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-      cart.push({
-        id,
-        name,
-        image,
-        description,
-        stock,
-        price,
-        categoryId,
-      })
-      localStorage.setItem('cart', JSON.stringify(cart));
-      router.push('/');
-      Swal.fire({
-        icon: 'success',
-        title: 'Product added to cart',
-      });
+    const productExists = cart.some((item: IProduct) => {
+      if (item.id === id) return true;
+      return false;
+    })
+    if (productExists) {
+        Swal.fire({
+          icon: 'info',
+          title: 'Product already in cart',
+        });
+      } else {
+        cart.push({
+          id,
+          name,
+          image,
+          description,
+          stock,
+          price,
+          categoryId,
+        });
+        localStorage.setItem('cart', JSON.stringify(cart));
+        router.push('/');
+        Swal.fire({
+          icon: 'success',
+          title: 'Product added to cart',
+          text: `${name} is already in your cart.`
+
+        });
+      }
     }
   }
 

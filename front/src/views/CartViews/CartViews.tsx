@@ -5,6 +5,7 @@ import { IProduct } from "@/types";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { useRouter } from "next/navigation";
+import { FaTrashAlt } from "react-icons/fa"; 
 
 interface ICartProduct extends IProduct {
     quantity: number;
@@ -17,6 +18,10 @@ const CartViews = () => {
     const router = useRouter();
 
     useEffect(() => {
+        loadCart();
+    }, []);
+
+    const loadCart = () => {
         const storedCart: IProduct[] = JSON.parse(localStorage.getItem('cart') || '[]');
 
         if (storedCart.length) {
@@ -34,8 +39,42 @@ const CartViews = () => {
 
             setCart(groupedCart);
             setTotalCart(total);
+        } else {
+            setCart([]);
+            setTotalCart(0);
         }
-    }, []);
+    };
+
+    const handleRemoveProduct = (id: number) => {
+        Swal.fire({
+            title: "Remove product?",
+            text: "This will remove the item from your cart.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#ec4899",
+            cancelButtonColor: "#aaa",
+            confirmButtonText: "Yes, remove it"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const storedCart: IProduct[] = JSON.parse(localStorage.getItem('cart') || '[]');
+
+                // Filtramos para eliminar el producto
+                const updatedCart = storedCart.filter(item => item.id !== id);
+
+                // Guardamos el nuevo carrito
+                localStorage.setItem('cart', JSON.stringify(updatedCart));
+
+                // Recargamos el carrito y total
+                loadCart();
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Product removed",
+                    confirmButtonColor: "#ec4899"
+                });
+            }
+        });
+    };
 
     const handleCheckout = async () => {
         if (!cart.length) {
@@ -90,12 +129,24 @@ const CartViews = () => {
                         className="flex justify-between items-center py-5 px-6 rounded-lg mb-4 bg-white shadow-md hover:shadow-lg transition-shadow duration-300"
                     >
                         <div className="text-left">
-                            <p className="font-semibold text-lg text-pink-700">{product.name} <span className="text-pink-500 font-medium">x{product.quantity}</span></p>
-                            <p className="text-sm text-pink-400">Unit price: ${product.price.toFixed(2)}</p>
+                            <p className="font-semibold text-lg text-pink-700">
+                                {product.name} <span className="text-pink-500 font-medium">x{product.quantity}</span>
+                            </p>
+                            <p className="text-sm text-pink-400">
+                                Unit price: ${product.price.toFixed(2)}
+                            </p>
                         </div>
 
-                        <div className="text-right">
-                            <p className="font-bold text-xl text-pink-600">${(product.price * product.quantity).toFixed(2)}</p>
+                        <div className="flex items-center gap-4">
+                            <p className="font-bold text-xl text-pink-600">
+                                ${(product.price * product.quantity).toFixed(2)}
+                            </p>
+                            <button
+                                onClick={() => handleRemoveProduct(product.id)}
+                                className="bg-pink-100 hover:bg-pink-200 text-pink-600 p-2 rounded-lg transition-colors duration-300"
+                            >
+                                <FaTrashAlt />
+                            </button>
                         </div>
                     </div>
                 ))}
@@ -114,6 +165,6 @@ const CartViews = () => {
             </button>
         </div>
     );
-}
+};
 
 export default CartViews;
