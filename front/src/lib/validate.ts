@@ -1,7 +1,6 @@
 import { ILoginErrors, ILoginProps } from "@/types";
 import * as Yup from 'yup';
 
-
 export const validateFormLogin = (values?: ILoginProps): ILoginErrors => {
   const errors: ILoginErrors = {};
 
@@ -29,21 +28,21 @@ export const validateFormLogin = (values?: ILoginProps): ILoginErrors => {
 
 export const validationSchema = Yup.object().shape({
   email: Yup.string()
-    .email('Email inválido')
-    .required('El email es obligatorio'),
+    .email('Invalid email address')
+    .required('Email is required'),
 
   password: Yup.string()
-    .min(8, 'La contraseña debe tener al menos 8 caracteres')
-    .required('La contraseña es obligatoria'),
+    .min(8, 'Password must be at least 8 characters long')
+    .required('Password is required'),
 
   name: Yup.string()
-    .min(3, 'El nombre debe tener al menos 3 caracteres')
-    .required('El nombre es obligatorio'),
+    .min(3, 'Name must be at least 3 characters long')
+    .required('Name is required'),
 
   address: Yup.string()
-    .min(5, 'La dirección debe tener al menos 5 caracteres')
-    .required('La dirección es obligatoria'),
+    .min(5, 'Address must be at least 5 characters long')
+    .required('Address is required'),
 
   phone: Yup.string()
-    .required('El teléfono es obligatorio'),
+    .required('Phone number is required'),
 });
