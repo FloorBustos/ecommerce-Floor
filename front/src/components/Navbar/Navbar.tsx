@@ -81,7 +81,7 @@ const Navbar = () => {
                   onClick={handleDashboard}
                   className="text-sm border border-pink-400 text-pink-600 px-4 py-1 rounded-full hover:bg-pink-100 transition"
                 >
-                  Dashboard
+                  User
                 </button>
                 <button
                   onClick={handleCart}
@@ -113,7 +113,7 @@ const Navbar = () => {
               </li>
               {userData && (
                 <>
-                  {/* Links para usuarios logueados si querés */}
+              
                 </>
               )}
             </ul>
