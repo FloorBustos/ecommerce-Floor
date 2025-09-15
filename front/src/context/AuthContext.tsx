@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   }, [userData]);
 
   if (loading) {
-    return null; // Podés poner un loader acá si querés
+    return null; 
   }
 
   return (
